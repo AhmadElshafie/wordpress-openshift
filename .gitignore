@@ -1,0 +1,5 @@
+rh-auth.json
+*auth*.json
+wp-config.php
+.env
+*.zip

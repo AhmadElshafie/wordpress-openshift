@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wordpress
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: php
+  template:
+    metadata:
+      labels:
+        app: php
+    spec:
+      containers:
+        - name: web-php
+          image: registry.redhat.io/ubi9/php-83
+          command: ["/bin/sh", "-c", "exec /usr/libexec/s2i/run"]
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: wp-db
+          env:
+            - name: MYSQL_HOST
+              value: mysql
+          readinessProbe:
+            httpGet:
+              path: /wp-login.php
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /readme.html
+              port: 8080
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          volumeMounts:
+            - name: wp-files
+              mountPath: /opt/app-root/src
+            - name: db-creds
+              mountPath: /etc/wp-db
+              readOnly: true
+      volumes:
+        - name: wp-files
+          persistentVolumeClaim:
+            claimName: wordpress-pvc
+        - name: db-creds
+          secret:
+            secretName: wp-db

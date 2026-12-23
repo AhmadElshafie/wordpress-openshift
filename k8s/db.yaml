@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mysql
+  labels:
+    database: mysql
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      database: mysql
+  template:
+    metadata:
+      labels:
+        database: mysql
+    spec:
+      containers:
+        - name: mysql
+          image: registry.redhat.io/rhel9/mysql-84
+          ports:
+            - containerPort: 3306
+          envFrom:
+            - secretRef:
+                name: wp-db
