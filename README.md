@@ -1,7 +1,9 @@
 # WordPress on OpenShift (PHP image + MySQL + health checks)
 
-Lab project: WordPress files on a volume, served by the Red Hat PHP image, with MySQL.![[architecture.svg]]
+Lab project: WordPress files on a volume, served by the Red Hat PHP image, with MySQL.
 
+
+![ARCH](https://github.com/AhmadElshafie/wordpress-openshift/blob/a90f0c2aa9f3fb7c166ae71c11ae60e3df31d6bb/architecture.svg)
 
 | File | What it does |
 |---|---|
