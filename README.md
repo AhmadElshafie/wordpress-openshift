@@ -1,12 +1,7 @@
 # WordPress on OpenShift (PHP image + MySQL + health checks)
 
-Lab project: WordPress files on a volume, served by the Red Hat PHP image, with MySQL.
+Lab project: WordPress files on a volume, served by the Red Hat PHP image, with MySQL.![[architecture.svg]]
 
-```
-Browser -> Route -> Service wordpress:8080 -> Pod (PHP 8.3) -> Service mysql:3306 -> Pod (MySQL 8.4)
-                                                |
-                                                PVC wordpress-pvc (site files)
-```
 
 | File | What it does |
 |---|---|
