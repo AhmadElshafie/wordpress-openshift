@@ -59,5 +59,3 @@ oc rsync ./ $POD:/opt/app-root/src/ --no-perms=true
 oc get pods
 oc get route wordpress
 ```
-
-MySQL has no persistent storage: if its pod is recreated, the database is lost.

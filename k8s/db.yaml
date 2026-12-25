@@ -22,3 +22,10 @@ spec:
           envFrom:
             - secretRef:
                 name: wp-db
+          volumeMounts:
+            - name: wordpressdb-pvc
+              mountPath: /var/lib/mysql/data
+      volumes:
+        - name: wordpressdb-pvc
+          persistentVolumeClaim:
+            claimName: wordpressdb-pvc
